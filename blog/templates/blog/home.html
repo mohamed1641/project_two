@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} blog|Home {% endblock title %}
+
+{% block content %}
+  {% for post in posts %}
+  <div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <!-- Post preview-->
+        <div class="post-preview">
+          <!-- رابط التفاصيل الصحيح بالـ slug -->
+          <a href="{{ post.get_absolute_url }}">
+            <h2 class="post-title">{{ post.title }}</h2>
+            <h3 class="post-subtitle">{{ post.body|truncatewords:30 }}</h3>
+          </a>
+          <p class="post-meta">
+            Posted by
+            <a href="#!">{{ post.author.first_name|default:post.author.username|capfirst }}</a>
+            • {{ post.publish|date:"M d, Y" }}
+          </p>
+        </div>
+
+        <!-- Divider-->
+        <hr class="my-4" />
+
+        <!-- Pager (اختياري) -->
+        <div class="d-flex justify-content-end mb-4">
+          <a class="btn btn-primary text-uppercase" href="#!">Older Posts →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+{% endblock content %}
